@@ -1,0 +1,7 @@
+Dump ground for stuff that comes up a lot.
+
+Linking errors on Linux/OS X:
+	RZMQ/ZMQ version mismatch. You likely updated the system ZMQ lib and now RZMQ points to a nonexistent ``.so``/``.dylib`` file. Reinstall (and force recompilation of) RZMQ.
+
+SVG symbols mangled:
+	Cairo’s ``_cairo_svg_surface_show_glyphs`` emits ``<use href="glyph-xx-xx"/>`` nodes. those interfere if there’s >1 SVG embedded into HTML5. IFrames need to be used (currently done) or the ids would have to be modified. We could either fix this in cairo (convince them to include a random GUID in the ID or a global symbol mapping scheme)
